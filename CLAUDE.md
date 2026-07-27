@@ -98,6 +98,17 @@ as4/ as5/ misc/       материалы по курсам
 `progressLabel`, `checkBtn`, `resultsPanel`, `resultsPercent`, `resultsFraction`,
 `resultsBreakdown`. Необязательные: `sendBtn`, `sendStatus`, `resetLink`.
 
+## Пути к ассетам
+
+В материалах пишите обычные абсолютные пути: `/assets/test.css`, `/assets/brand/angle-logo.png`.
+Относительные (`../../assets/…`) не использовать — они ломаются при переносе материала
+в другой курс.
+
+Если сайт опубликован не в корне домена, а в подпапке (репозиторий назван не
+`ЛОГИН.github.io`), в `site.config.json` заполняется `basePath`, и `build.mjs` сам
+подставляет префикс во все `href`, `src` и `url()` в html и css. В исходниках префикса
+быть не должно.
+
 ## Чего делать нельзя
 
 - **Не встраивать base64.** Ни шрифты, ни логотип, ни картинки. Именно из-за этого
